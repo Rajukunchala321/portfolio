@@ -9,6 +9,6 @@ export const experience = [
     id: '2',
     title:"Frontend Developer",
     period: 'Ongoing',
-    description: 'Working on frontend development, Webflow builds, and React applications. From landing pages to full web apps.',
+    description: 'Working on frontend development, Webflow builds, and React applications. From landing pages to full web apps',
   },
 ];
