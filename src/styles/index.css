@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: dark: utilities apply when .dark is on html (or ancestor) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme: minimal palette (slate + emerald accent), dark mode via .dark */
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
+  --color-accent: #10b981;
+  --color-accent-hover: #059669;
+  --color-surface: #f8fafc;
+  --color-surface-dark: #0f172a;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-dark: #f1f5f9;
+  --color-text-muted-dark: #94a3b8;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base: light theme */
+body {
+  @apply antialiased;
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Dark theme when .dark is on html */
+.dark body {
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-dark);
+}
+
+.dark .text-muted {
+  color: var(--color-text-muted-dark);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* Prevent flash of wrong theme: run script in index.html that sets .dark before paint */
+a {
+  @apply transition-colors duration-200;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Section background patterns – subtle, theme-aware */
+.section-bg-dots {
+  --pattern-bg: #ffffff;
+  --pattern-dot: rgba(30, 41, 59, 0.08);
+  background-color: var(--pattern-bg);
+  background-image: radial-gradient(
+    var(--pattern-dot) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+.dark .section-bg-dots {
+  --pattern-bg: #0f172a;
+  --pattern-dot: rgba(148, 163, 184, 0.12);
+}
+
+.section-bg-grid {
+  --pattern-bg: #f8fafc;
+  --pattern-line: rgba(30, 41, 59, 0.06);
+  background-color: var(--pattern-bg);
+  background-image:
+    linear-gradient(var(--pattern-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+}
+.dark .section-bg-grid {
+  --pattern-bg: #0f172a;
+  --pattern-line: rgba(148, 163, 184, 0.08);
+}
+
+.section-bg-diagonal {
+  --pattern-bg: #ffffff;
+  --pattern-line: rgba(30, 41, 59, 0.05);
+  background-color: var(--pattern-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    var(--pattern-line) 12px,
+    var(--pattern-line) 13px
+  );
+  background-size: 100% 100%;
+}
+.dark .section-bg-diagonal {
+  --pattern-bg: #0f172a;
+  --pattern-line: rgba(148, 163, 184, 0.06);
+}
+
+.section-bg-cross {
+  --pattern-bg: #f1f5f9;
+  --pattern-line: rgba(30, 41, 59, 0.07);
+  background-color: var(--pattern-bg);
+  background-image:
+    linear-gradient(var(--pattern-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.dark .section-bg-cross {
+  --pattern-bg: #0e1320;
+  --pattern-line: rgba(148, 163, 184, 0.1);
+}
+
+.section-bg-noise {
+  --pattern-bg: #ffffff;
+  background-color: var(--pattern-bg);
+  position: relative;
+}
+.section-bg-noise > * {
+  position: relative;
+  z-index: 1;
+}
+.section-bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 1;
+}
+.dark .section-bg-noise {
+  --pattern-bg: #0f172a;
+}
+.dark .section-bg-noise::before {
+  opacity: 0.06;
+}
+
+.section-bg-hex {
+  --pattern-bg: #f8fafc;
+  background-color: var(--pattern-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cpath fill='%231e293b' fill-opacity='0.06' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM14 0l-13 7.5v15l13 7.5 13-7.5v-15L14 0z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 28px 49px;
+}
+.dark .section-bg-hex {
+  --pattern-bg: #0f172a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cpath fill='%2394a3b8' fill-opacity='0.12' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM14 0l-13 7.5v15l13 7.5 13-7.5v-15L14 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
